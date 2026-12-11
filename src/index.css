@@ -1,0 +1,83 @@
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
+@import '@fontsource/inter/latin-800.css';
+@import '@fontsource/inter/latin-ext-400.css';
+@import '@fontsource/inter/latin-ext-500.css';
+@import '@fontsource/inter/latin-ext-600.css';
+@import '@fontsource/inter/latin-ext-700.css';
+@import '@fontsource/inter/latin-ext-800.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 0 0% 100%;
+    --foreground: 220 20% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+
+    /* Brand */
+    --primary: 126 100% 16%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 126 100% 16%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Neutrals & Dark Chrome */
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 220 20% 15%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 220 15% 45%;
+    --footer-bg: 220 20% 18%;
+    --footer-foreground: 0 0% 100%;
+
+    /* Status & Controls */
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 126 20% 88%;
+    --input: 126 20% 88%;
+    --ring: 126 100% 16%;
+    --radius: 0.5rem;
+
+    /* Gradients, Elevation & Motion */
+    --gradient-hero: linear-gradient(135deg, hsl(126, 100%, 16%) 0%, hsl(126, 100%, 24%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(126, 100%, 16%) 0%, hsl(126, 100%, 26%) 100%);
+    --shadow-elegant: 0 10px 30px -10px hsl(126 100% 16% / 0.2);
+    --shadow-hover: 0 20px 40px -15px hsl(126 100% 16% / 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html {
+    font-family: 'Inter', 'Open Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+}
+
+@layer components {
+  .csg-input {
+    @apply h-11 w-full rounded-md border border-input bg-background px-3 py-2 text-base md:text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .csg-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-6 rounded-md bg-primary text-primary-foreground font-semibold text-sm shadow-lg hover:bg-primary/90 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .csg-btn-outline {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-5 rounded-md border-2 border-primary bg-white text-primary font-semibold text-sm hover:bg-primary hover:text-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .csg-btn-subtle {
+    @apply inline-flex items-center justify-center gap-2 h-11 px-4 rounded-md border border-border bg-white text-foreground font-medium text-sm hover:bg-primary/10 hover:text-primary hover:border-primary/40 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+  }
+}
